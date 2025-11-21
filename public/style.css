@@ -1,0 +1,249 @@
+/* ===========================
+   ESTILO GLOBAL
+=========================== */
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  padding: 0;
+}
+
+/* ===========================
+   CABEÇALHO
+=========================== */
+header {
+  background: #ffffff;
+  padding: 20px;
+  border-bottom: 1px solid #222;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header img {
+  height: 75px;
+}
+
+nav a {
+  color: #000000;
+  margin-left: 15px;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+nav a:hover {
+  color: #888;
+}
+
+/* ===========================
+   BANNER
+=========================== */
+.banner {
+  width: 100%;
+  height: 600px;
+  background: url("../img/Banner.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner h1 {
+  background: rgba(0,0,0,0.6);
+  padding: 20px 30px;
+  font-size: 32px;
+  border-radius: 10px;
+}
+
+/* ===========================
+   SEÇÕES
+=========================== */
+section {
+  padding: 40px 20px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* ===========================
+   PRODUTOS
+=========================== */
+.produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #444;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card button {
+  background: #333;
+  padding: 8px 12px;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.card button:hover {
+  background: #444;
+}
+
+/* ===========================
+   SOBRE NÓS
+=========================== */
+.sobre {
+  background: #111;
+  padding: 40px 25px;
+  border-top: 2px solid #222;
+  border-bottom: 2px solid #222;
+}
+
+.sobre p {
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ===========================
+   NEWSLETTER
+=========================== */
+.newsletter {
+  text-align: center;
+}
+
+.newsletter input {
+  padding: 10px;
+  width: 260px;
+  border: none;
+  border-radius: 5px;
+}
+
+.newsletter button {
+  padding: 10px 20px;
+  border: none;
+  background: #333;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.newsletter button:hover {
+  background: #444;
+}
+
+/* ===========================
+   PÁGINA DE PRODUTO
+=========================== */
+.produto-container {
+  max-width: 800px;
+  margin: auto;
+  background: #111;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.produto-container img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ===========================
+   CARRINHO
+=========================== */
+.carrinho-item {
+  background: #111;
+  border: 1px solid #222;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+
+.carrinho-item button {
+  margin-top: 10px;
+  background: #333;
+  padding: 6px 12px;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.carrinho-item button:hover {
+  background: #444;
+}
+
+/* ===========================
+   CHECKOUT
+=========================== */
+.checkout-form {
+  max-width: 400px;
+  margin: auto;
+  background: #111;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.checkout-form input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+}
+
+.checkout-form button {
+  width: 100%;
+  padding: 12px;
+  background: #333;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.checkout-form button:hover {
+  background: #444;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: #111;
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto | Streetwear Shop</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+  <img src="/img/logo.png" alt="Logo Streetwear Shop">
+
+  <nav>
+    <a href="/">Início</a>
+    <a href="/carrinho.html">Carrinho</a>
+  </nav>
+</header>
+
+<section>
+  <div id="produto" class="produto-container">
+    <h2>Carregando...</h2>
+  </div>
+</section>
+
+<footer>
+  © 2025 Litz Company — Todos os direitos reservados.
+</footer>
+
+<script>
+// =====================================
+// PEGAR ID DO PRODUTO POR PARÂMETRO
+// =====================================
+function getIdProduto() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get("id");
+}
+
+// =====================================
+// CARREGAR DETALHES DO PRODUTO
+// =====================================
+async function carregarProduto() {
+  const id = getIdProduto();
+
+  if (!id) {
+    document.getElementById("produto").innerHTML = "<p>Produto não encontrado.</p>";
+    return;
+  }
+
+  const res = await fetch(`/produto/${id}`);
+  const produto = await res.json();
+
+  if (produto.erro) {
+    document.getElementById("produto").innerHTML = "<p>Produto não encontrado.</p>";
+    return;
+  }
+
+  document.getElementById("produto").innerHTML = `
+    <img src="${produto.imagem}" alt="${produto.nome}">
+    <h2>${produto.nome}</h2>
+    <p style="margin:10px 0 20px;font-size:18px;">R$ ${produto.preco.toFixed(2)}</p>
+    <p style="opacity:0.8;margin-bottom:20px;">${produto.descricao}</p>
+
+    <button onclick="adicionarCarrinho(${produto.id})">
+      Adicionar ao Carrinho
+    </button>
+  `;
+}
+
+// =====================================
+// ADICIONAR AO CARRINHO
+// =====================================
+async function adicionarCarrinho(id) {
+  await fetch("/carrinho", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ produto_id: id, quantidade: 1 })
+  });
+
+  alert("Produto adicionado ao carrinho!");
+}
+
+carregarProduto();
+</script>
+
+</body>
+</html>

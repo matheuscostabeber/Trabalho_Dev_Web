@@ -13,7 +13,7 @@ router.get("/", (req, res) => {
 router.get("/:id", (req, res) => {
   const id = Number(req.params.id);
   const a = alunos.find(x => x.id === id);
-  if (!a) return http.notFound(res, "Aluno não encontrado");
+  if (!a) return http.notFound(res, "Cliente não encontrado");
   return http.ok(res, a);
 });
 
@@ -32,7 +32,7 @@ router.post("/", (req, res) => {
 router.put("/:id", (req, res) => {
   const id = Number(req.params.id);
   const idx = alunos.findIndex(x => x.id === id);
-  if (idx === -1) return http.notFound(res, "Aluno não encontrado");
+  if (idx === -1) return http.notFound(res, "Cliente não encontrado");
   const { nome, email } = req.body || {};
   const erros = validarAluno({ nome, email });
   if (erros.length) return http.badRequest(res, erros.join("; "));
@@ -45,7 +45,7 @@ router.put("/:id", (req, res) => {
 router.delete("/:id", (req, res) => {
   const id = Number(req.params.id);
   const idx = alunos.findIndex(x => x.id === id);
-  if (idx === -1) return http.notFound(res, "Aluno não encontrado");
+  if (idx === -1) return http.notFound(res, "Cliente não encontrado");
   alunos.splice(idx, 1);
   return http.noContent(res);
 });

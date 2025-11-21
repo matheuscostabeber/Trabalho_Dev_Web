@@ -1,27 +1,32 @@
-// server.js
-import express from "express";
-import path from "path";
-import { fileURLToPath } from "url";
-
-import { router as alunosRouter } from "./src/routes/alunos.js";
-import { router as cursosRouter } from "./src/routes/cursos.js";
-import { router as matrRouter } from "./src/routes/matriculas-turma.js";
+const express = require("express");
+const path = require("path");
 
 const app = express();
 app.use(express.json());
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 app.use(express.static(path.join(__dirname, "public")));
 
-app.use("/alunos", alunosRouter);
-app.use("/cursos", cursosRouter);
-app.use("/", matrRouter);
+const paginaInicial = require("./src/routes/pagina_inicial");
+const paginaProduto = require("./src/routes/pagina_produto");
+const carrinho = require("./src/routes/carrinho");
+const checkout = require("./src/routes/checkout");
+const rodape = require("./src/routes/rodape_sobre_nos");
+const usuario = require("./src/routes/usuario");
+const newsletter = require("./src/routes/newsletter");
 
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(500).json({ erro: "Erro interno" });
+app.use("/produtos", paginaInicial);
+app.use("/produto", paginaProduto);
+app.use("/carrinho", carrinho);
+app.use("/checkout", checkout);
+app.use("/sobre", rodape);
+app.use("/usuario", usuario);
+app.use("/newsletter", newsletter);
+
+app.get("/health", (req, res) => {
+  res.json({ status: "Servidor funcionando 🚀" });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`API em http://localhost:${PORT}`));
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log("Servidor iniciado em http://localhost:" + PORT);
+});
